@@ -8,9 +8,9 @@ Approve one plan, then walk away. This skill builds your feature or app unattend
 
 ## What you see
 
-Every phase has a status and shows what it depends on.
+A blocker stops only the phases that depend on it. Everything else still gets built.
 
-<img width="640" alt="A phase goes from not started, to in progress or at risk, then to done or blocked. When one is blocked, the run carries on with phases that don’t depend on it." src=".github/brand/what-you-see.svg">
+<img width="640" alt="For each phase: build it, then ask if it is blocked. If no, mark it done. If yes, log it. Then loop back for the next phase. When none are left, you get working code for your goal, plus a hand-off." src=".github/brand/what-you-see.svg">
 
 It does not write or run tests. Pair it with [better-plan-for-testing](https://github.com/JR91387/claude-skill-better-plan-for-testing).
 
