@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 72" role="img" aria-label="Plan, you approve once, builds phase by phase, hand off" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" fill="#1f2937">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8z" fill="#7d8590"/></marker></defs>
+<rect x="2" y="6" width="120" height="60" rx="8" fill="#e9f1f8" stroke="#5b87ad" stroke-width="1.5"/>
+<text x="62" y="41.5" text-anchor="middle">Plan</text>
+<path d="M122 36H152" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#a)"/>
+<rect x="154" y="6" width="120" height="60" rx="8" fill="#e9f1f8" stroke="#5b87ad" stroke-width="1.5"/>
+<text x="214" y="31.5" text-anchor="middle">You approve</text>
+<text x="214" y="51.5" text-anchor="middle">once</text>
+<path d="M274 36H304" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#a)"/>
+<rect x="306" y="6" width="120" height="60" rx="8" fill="#e9f1f8" stroke="#5b87ad" stroke-width="1.5"/>
+<text x="366" y="31.5" text-anchor="middle">Builds phase</text>
+<text x="366" y="51.5" text-anchor="middle">by phase</text>
+<path d="M426 36H456" fill="none" stroke="#7d8590" stroke-width="2" marker-end="url(#a)"/>
+<rect x="458" y="6" width="120" height="60" rx="8" fill="#e9f1f8" stroke="#5b87ad" stroke-width="1.5"/>
+<text x="518" y="41.5" text-anchor="middle">Hand off</text>
+</svg>

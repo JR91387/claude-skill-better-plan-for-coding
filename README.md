@@ -4,22 +4,13 @@ Approve one plan, then walk away. This skill builds your feature or app unattend
 
 ## How it runs
 
-```mermaid
-flowchart LR
-    A[Plan] --> B[You approve once] --> C[Builds phase by phase] --> D[Hand off]
-```
+<img width="640" alt="Plan, you approve once, builds phase by phase, hand off" src=".github/brand/how-it-runs.svg">
 
 ## What you see
 
 Every phase has a status and shows what it depends on.
 
-```mermaid
-flowchart LR
-    N[⚪ Not started] --> P[🟡 In progress<br/>or at risk]
-    P --> D[🟢 Done]
-    P --> B[🔴 Blocked]
-    B --> C[Run carries on with phases<br/>that don't depend on it]
-```
+<img width="640" alt="A phase goes from not started, to in progress or at risk, then to done or blocked. When one is blocked, the run carries on with phases that don’t depend on it." src=".github/brand/what-you-see.svg">
 
 It does not write or run tests. Pair it with [better-plan-for-testing](https://github.com/JR91387/claude-skill-better-plan-for-testing).
 
