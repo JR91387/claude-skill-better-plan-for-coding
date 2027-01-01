@@ -1,52 +1,63 @@
 <img alt="better-plan-for-coding: a small block house standing on a blueprint" src=".github/brand/banner.jpg">
 
-Plans a feature or app, asks for your approval once, then builds it unattended to the end. It logs blockers and works around them, and schedules a task to resume after a usage limit, crash or reboot. The code is small, clearly named and built to last, with few comments and no duplicates. It does not write or run tests, so pair it with better-plan-for-testing.
+Approve one plan, then walk away. This skill builds your feature or app unattended, works around blockers, and resumes after a usage limit, crash or reboot.
 
-## Example
+## How it runs
 
-The names and numbers here are made up.
+```mermaid
+flowchart LR
+    A[Plan] --> B[You approve once] --> C[Builds phase by phase] --> D[Hand off]
+```
 
-**You:** `/better-plan-for-coding Let members save favorite tools`
+## What you see
 
-> The app already has a saved-search feature that works almost the same way, so I’ll reuse it. No new packages.
->
-> | Status | Phase | File | Purpose | Depends on |
-> |---|---|---|---|---|
-> | ⚪ | 1 | `favorites_table.sql` | Store who saved which tool | None |
-> | ⚪ | 2 | `favorites.ts` | Add, remove and list favorites | 1 |
-> | ⚪ | 3 | `FavoriteButton.tsx` | The heart on each tool | 2 |
-> | ⚪ | 4 | `FavoritesPage.tsx` | The saved list | 2 |
->
-> **One question:** should favorites be private, or can neighbors see them? **Okay to build?**
+Every phase has a status and shows what it depends on.
 
-**You:** private, go
+```mermaid
+flowchart LR
+    N[⚪ Not started] --> P[🟡 In progress<br/>or at risk]
+    P --> D[🟢 Done]
+    P --> B[🔴 Blocked]
+    B --> C[Run carries on with phases<br/>that don't depend on it]
+```
 
-> ```ts
-> export async function toggleFavorite(memberId: string, toolId: string) {
->   const isFavorite = await hasFavorite(memberId, toolId);
->   return isFavorite
->     ? removeFavorite(memberId, toolId)
->     : addFavorite(memberId, toolId);
-> }
-> ```
->
-> 🟢 All four phases are done. Members can now save tools from any tool card. The app starts cleanly. Open it and go to **/favorites**. I have not tested it.
+It does not write or run tests. Pair it with [better-plan-for-testing](https://github.com/JR91387/claude-skill-better-plan-for-testing).
 
 ## Install
 
-Copy `SKILL.md` into a folder named after the skill, inside your AI tool's skills folder. For Claude Code:
+For Claude Code:
 
 ```bash
-mkdir -p ~/.claude/skills/better-plan-for-coding
-cp SKILL.md ~/.claude/skills/better-plan-for-coding/SKILL.md
+git clone https://github.com/JR91387/claude-skill-better-plan-for-coding ~/.claude/skills/better-plan-for-coding
 ```
 
-Start a new session to pick it up.
-
-## Use
-
-Type `/better-plan-for-coding`, or ask for what it does in plain words.
+Start a new session, then type `/better-plan-for-coding` and what you want built.
 
 ## License
 
 [MIT](LICENSE)
+
+## Proudly produced in Tulsa, Oklahoma
+
+Tulsa sits at the forefront of frontier technologies in AI, drone development, aerospace, energy and manufacturing. This unique blend of industry expertise is a breeding ground for innovation. Venture capital and startup incubator programs run throughout the city, uplifting residents and their ideas into a thriving global market.
+
+This skill file and repo is an open-source tool for LLM coding agents. It is produced by Jerry Reinitz (https://jerryreinitz.com), systems architect, software engineer and founder of Reinitz Industries.
+
+### Other useful projects
+
+**More skills by Jerry Reinitz**
+
+- [better-plan-for-testing](https://github.com/JR91387/claude-skill-better-plan-for-testing): test an app like a real user.
+- [git-push](https://github.com/JR91387/claude-skill-git-push): clean commits, passing checks, then push.
+- [session-close](https://github.com/JR91387/claude-skill-session-close): clean up after an AI session.
+
+**From Sam Carlton, also in Tulsa**
+
+- [Sam’s Memories](https://github.com/ThatGuySam/sams-memories): shared memory across AI agents.
+- [Phone Size](https://github.com/ThatGuySam/skills/blob/main/apps/docs/src/content/docs/phone-size/introduction.md): dense content, cut to one phone screen.
+- [Tulsa Events GPT](https://github.com/ThatGuySam/a-tulsa-events-gpt): local events, curated by AI.
+
+**Also worth a look**
+
+- [Jekt](https://github.com/globalmentor/jekt-skills) by GlobalMentor: project tickets and plans, kept in the repo.
+- [Ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert: think like a lazy senior dev.
